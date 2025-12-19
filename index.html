@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Incoming Transmission</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;500&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            background: #000; 
+            height: 100vh; 
+            overflow: hidden; 
+            font-family: 'JetBrains Mono', monospace;
+            color: #00ffcc;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* The Pulse Icon */
+        .packet-wrapper {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .packet {
+            width: 90px; height: 90px;
+            border: 1px solid rgba(0, 255, 204, 0.3);
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(0, 255, 204, 0.05);
+        }
+
+        .notification-dot {
+            position: absolute; top: -5px; right: -5px;
+            width: 12px; height: 12px; background: #ff3366; border-radius: 50%;
+            box-shadow: 0 0 10px #ff3366;
+            animation: blink 0.8s infinite;
+        }
+
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+        .title { font-size: 11px; letter-spacing: 3px; margin-bottom: 40px; opacity: 0.7; }
+        
+        #decrypt-btn {
+            background: transparent; border: 1px solid #00ffcc; color: #00ffcc;
+            padding: 15px 35px; font-family: inherit; font-size: 11px;
+            cursor: pointer; letter-spacing: 3px; text-transform: uppercase;
+            transition: all 0.3s;
+        }
+
+        #decrypt-btn:active { background: #00ffcc; color: #000; }
+
+        /* Decryption Screen */
+        #code-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: black; display: none; padding: 25px; font-size: 9px;
+            color: rgba(0, 255, 204, 0.4); overflow: hidden;
+            word-break: break-all; line-height: 1.2;
+        }
+
+        .terminal-msg {
+            height: 100%; display: flex; align-items: center; 
+            justify-content: center; flex-direction: column;
+            color: #fff; text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="code-overlay"></div>
+
+    <div id="main-ui">
+        <div class="packet-wrapper">
+            <div class="notification-dot"></div>
+            <div class="packet">
+                <svg width="45" height="45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                    <line x1="12" y1="11" x2="12" y2="17" />
+                    <line x1="9" y1="14" x2="15" y2="14" />
+                </svg>
+            </div>
+        </div>
+        <div class="title">CO-PILOT_INVITATION.PDF</div>
+        <button id="decrypt-btn" onclick="startDecryption()">DECRYPT DATA</button>
+    </div>
+
+    <script>
+        function startDecryption() {
+            const overlay = document.getElementById('code-overlay');
+            const main = document.getElementById('main-ui');
+            
+            main.style.display = 'none';
+            overlay.style.display = 'block';
+
+            let iterations = 0;
+            const maxIterations = 180;
+
+            const scrollInterval = setInterval(() => {
+                const randomHex = Math.random().toString(16).toUpperCase().substring(2, 10);
+                const randomBin = (Math.random() > 0.5 ? "1" : "0");
+                overlay.innerText += randomHex + randomBin + " ";
+                
+                iterations++;
+                
+                // Light vibration during decryption
+                if (iterations % 8 === 0 && "vibrate" in navigator) {
+                    navigator.vibrate(15);
+                }
+
+                if (iterations >= maxIterations) {
+                    clearInterval(scrollInterval);
+                    renderFinalMessage();
+                }
+            }, 25);
+        }
+
+        function renderFinalMessage() {
+            const overlay = document.getElementById('code-overlay');
+            overlay.innerHTML = `
+                <div class="terminal-msg">
+                    <p style="letter-spacing: 2px; font-size: 14px;">DECRYPTION SUCCESSFUL</p>
+                    <p style="margin-top: 15px; color: #00ffcc; font-size: 10px; opacity: 0.8;">
+                        ENCRYPTION BY: ADRIAN<br>
+                        REQUIRED: CO-PILOT BIOMETRICS
+                    </p>
+                </div>
+            `;
+            
+            setTimeout(() => {
+                window.location.href = "https://yazu5.github.io/authorization-/";
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
